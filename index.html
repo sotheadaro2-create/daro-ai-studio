@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple interactive AI assistant demo by Daro Sothea.">
+  <title>Daro AI Studio — Assistant Demo</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#131b31;--line:#293653;--text:#edf3ff;--muted:#a8b5d1;--accent:#8b9cff;--accent2:#55dfc0}
+    *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 15% 0%,#202b55 0,transparent 36%),var(--bg);color:var(--text)}
+    .wrap{max-width:900px;margin:auto;padding:42px 20px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:55px}
+    .brand{font-weight:800;letter-spacing:.4px}.tag{border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--muted);font-size:13px}
+    h1{font-size:clamp(36px,7vw,64px);line-height:1.05;margin:0 0 16px;letter-spacing:-2px}.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro{max-width:650px;color:var(--muted);font-size:18px;margin-bottom:30px}.card{background:linear-gradient(180deg,#17213a,#11192c);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 70px #0005}
+    .card h2{margin:0 0 4px;font-size:21px}.sub{color:var(--muted);font-size:14px;margin:0 0 18px}.chat{height:300px;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:14px;background:#0c1426}
+    .msg{max-width:85%;padding:10px 13px;border-radius:14px;margin:8px 0;white-space:pre-wrap}.bot{background:#1b2946;color:var(--text);border:1px solid #304366}.user{background:#596be0;margin-left:auto;color:white}
+    .controls{display:flex;gap:10px;margin-top:12px}.controls input{min-width:0;flex:1;background:#0c1426;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font:inherit}
+    button{border:0;border-radius:12px;background:linear-gradient(120deg,#7889ff,#51d8bd);color:#071021;font-weight:750;padding:0 20px;cursor:pointer;font:inherit}button:hover{filter:brightness(1.08)}
+    .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.examples button{background:#202d4c;color:var(--text);border:1px solid var(--line);padding:8px 11px;font-size:13px}
+    .note{color:var(--muted);font-size:12px;margin-top:13px}.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}.feature{border:1px solid var(--line);border-radius:16px;padding:17px;background:#111a2d}.feature b{display:block;margin-bottom:5px}.feature span{color:var(--muted);font-size:14px}
+    footer{color:var(--muted);font-size:13px;margin-top:34px;text-align:center}
+    @media(max-width:540px){.wrap{padding-top:25px}.top{margin-bottom:40px}.controls{flex-direction:column}.controls button{padding:12px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><div class="brand">✦ DARO AI STUDIO</div><div class="tag">Portfolio project · v1.0</div></div>
+    <h1>Ideas into <span class="grad">action.</span></h1>
+    <p class="intro">A small interactive assistant concept built by Daro Sothea. Try the demo, explore example prompts, and see how a friendly AI interface can make everyday tasks easier.</p>
+    <section class="card" aria-label="Assistant demo">
+      <h2>AI Assistant Demo</h2>
+      <p class="sub">A front-end prototype with sample responses — no external AI service is connected.</p>
+      <div class="chat" id="chat" aria-live="polite">
+        <div class="msg bot">សួស្តី! Hello! I’m the Daro AI demo. Ask me to brainstorm an app idea, write a short bio, or make a simple study plan.</div>
+      </div>
+      <form class="controls" id="form">
+        <input id="prompt" autocomplete="off" placeholder="Type a message…" aria-label="Your message">
+        <button type="submit">Send ↗</button>
+      </form>
+      <div class="examples">
+        <button type="button" data-prompt="Give me three beginner app ideas.">App ideas</button>
+        <button type="button" data-prompt="Write a short creator bio for me.">Creator bio</button>
+        <button type="button" data-prompt="Make a simple 5-day learning plan for AI.">Learning plan</button>
+      </div>
+      <p class="note">Demo limitation: replies are generated from local example logic. This prototype does not send messages to a real AI model or collect user data.</p>
+    </section>
+    <section class="features">
+      <div class="feature"><b>✧ Simple UX</b><span>Clean chat layout designed for mobile and desktop.</span></div>
+      <div class="feature"><b>⌘ Lightweight</b><span>Built with plain HTML, CSS, and JavaScript — no framework required.</span></div>
+      <div class="feature"><b>↗ Ready to extend</b><span>Can later connect to a real AI API with secure server-side credentials.</span></div>
+    </section>
+    <footer>Created by Daro Sothea · Learning project · 2026</footer>
+  </main>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('prompt'), form=document.getElementById('form');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function reply(q){
+ const s=q.toLowerCase();
+ if(s.includes('idea')||s.includes('app')) return 'Here are three beginner-friendly ideas:\\n1. A Khmer-English vocabulary helper.\\n2. A daily study planner with reminders.\\n3. A simple tournament score tracker.\\n\\nStart with one small feature, test it, then improve it.';
+ if(s.includes('bio')||s.includes('creator')) return 'I’m Daro Sothea, an aspiring AI builder and creator from Cambodia. I enjoy exploring technology, learning by building, and creating simple digital tools that are useful to people.';
+ if(s.includes('plan')||s.includes('learn')) return 'A simple 5-day plan:\\nDay 1: Learn HTML structure.\\nDay 2: Practice CSS layouts.\\nDay 3: Add JavaScript interactions.\\nDay 4: Build a small project.\\nDay 5: Publish it with GitHub Pages and write a README.';
+ return 'Thanks for your message! This is a starter prototype, so my sample assistant can respond to app ideas, creator bios, and learning plans. Try one of the example prompts below.';
+}
+form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');input.value='';setTimeout(()=>add(reply(q),'bot'),180)});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;form.requestSubmit()}));
+</script>
+</body>
+</html>
